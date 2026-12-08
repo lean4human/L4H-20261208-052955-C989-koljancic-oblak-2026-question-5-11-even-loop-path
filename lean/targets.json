@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-052955-C989-koljancic-oblak-2026-question-5-11-even-loop-path",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Number the vertices $1,\\ldots,n$. Join each pair of consecutive vertices by an arc in each direction and put a loop at every vertex of $L$. A real matrix $A=(a_{ij})$ realizes this graph exactly when\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{or}\\ (i=j\\ \\text{and}\\ i\\in L).\n$$\n\nFor every positive even $n$ and every nonempty $L\\subseteq\\{1,\\ldots,n\\}$, does there exist such a matrix $A$ with the non-symmetric strong spectral property? This means that for every real $n\\times n$ matrix $X=(x_{ij})$, the conditions\n$$\na_{ij}x_{ij}=0\\ \\text{for all }i,j,\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0\n$$\nimply $X=0$.",
+          "title": "Koljančić–Oblak Question 5.11 on the Non-Symmetric Strong Spectral Property of Even Double Paths with Loops",
+          "value": "An affirmative answer settles the existence part of the double-path classification for all positive even orders and all nonempty loop assignments. Each such pattern then supplies a witness to which the non-symmetric Superpattern Lemma applies."
+        },
+        "zh": {
+          "statement": "将顶点依次编号为 $1,\\ldots,n$。在每对相邻顶点之间放两条弧，每个方向各一条，并在 $L$ 中的每个顶点放一个自环。实矩阵 $A=(a_{ij})$ 恰好实现这个有向图的条件是\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{或}\\ (i=j\\ \\text{且}\\ i\\in L).\n$$\n\n对每个正偶整数 $n$ 和每个非空集合 $L\\subseteq\\{1,\\ldots,n\\}$，是否都存在一个具有非对称强谱性质的这种矩阵 $A$？具体来说，对任意实 $n\\times n$ 矩阵 $X=(x_{ij})$，若\n$$\na_{ij}x_{ij}=0\\ \\text{对所有 }i,j\\text{ 成立},\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0,\n$$\n则必有 $X=0$。",
+          "title": "Koljančić–Oblak 关于带自环偶阶双路径非对称强谱性质的问题 5.11",
+          "value": "肯定答案将解决双路径分类中所有正偶阶、非空自环配置的存在性问题。对每种这样的零非零模式，所得矩阵都可作为非对称超模式引理的起点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sara Koljančić",
+          "Polona Oblak"
+        ],
+        "locator": "§5, Question 5.11, printed p. 22 (PDF page 22), with Definitions 1.1, 1.3 and 1.5 on pp. 1–2",
+        "path": "README.md",
+        "prior_credit": "Koljančić and Oblak pose the full question in arXiv v1. Their Theorem 5.5 covers initial-segment loop sets. Theorem 5.7(B) covers the loop at vertex 2 for even order. Example 5.9 supplies an order-six witness with a loop at vertex 3, and Example 5.12 completes the classification through order five. The full affirmative Lean result is due to the TrureTuring team, recorded in PR #25294 (macstudio-3[bot]) and in the pinned declaration cited below.",
+        "revision": "3e1c2e9c4f22e72b697f499cdf9886c1e351878f",
+        "sha256": "8975c6bf067d3182fa0971354db5cfa8df54099615288ffcc4d22f64983e4c7f"
+      },
+      "state": "preparing",
+      "target_digest": "9ee36151fe549bfccf731274f8602d79aaeee4189ffef074f3649adf33ab3d85"
+    }
+  }
 }
