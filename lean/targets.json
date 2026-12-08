@@ -24,6 +24,30 @@
           "value": "肯定答案将解决双路径分类中所有正偶阶、非空自环配置的存在性问题。对每种这样的零非零模式，所得矩阵都可作为非对称超模式引理的起点。"
         }
       },
+      "review": {
+        "boundary_cases": "Order 2, every singleton loop including endpoint loops, and all nonempty multi-loop sets are covered. Empty loop sets and odd orders lie outside the question.",
+        "correspondence": {
+          "conclusion": "There exists a real matrix of exactly the indicated pattern with nSSP, i.e. all real X with the two zero equations are zero.",
+          "correspondence": "Map vertex k to Fin n value k−1. The two successor equalities and the diagonal membership disjunct encode both arcs and all loops. Pointwise multiplication equals the Hadamard equation, and the matrix difference is the transpose commutator. The existential and universal quantifiers agree with Definitions 1.3 and 1.1.",
+          "definitions": "Definitions 1.1, 1.3, 1.5 and the exact-support digraph convention immediately preceding Definition 1.3.",
+          "hypotheses": "n positive and even, L nonempty subset of [n].",
+          "reviewer": "site-review-Riz5ZTxQtpPlOraopMdeOWKzfg4aSCagfbpABhZXBk8",
+          "scope": "Full Question 5.11. Problem 1.6 asks the broader classification of all loop assignments at all positive orders, distinguishing requires, allows but does not require, and does not allow. Problems 1.8 and 2.9 ask minimum arc counts over other graph families.",
+          "source_statement": "Question 5.11, arXiv:2604.21552v1 §5, p.22, journal ELA 42 p.776: Is it true that if n is even and the loop assignment is nonempty, then the double path allows the nSSP?"
+        },
+        "dependencies": "Frozen target uses Mathlib.Data.Matrix.Basic and Mathlib.Basic.Real.Basic. The source definitions give the entire proposition.",
+        "domains": "Natural order, finite vertex set, finite set of loops, square matrices over the reals.",
+        "evidence": {
+          "audit_sha256": "eeb0f0c365fe33b3477d871d8fa75f08b201ad4716c97d4b453502578246fdc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b807534f98bf1e0f716dfb940295e8a7de7e8717a2fac9acc50ed1a87aab6121"
+        },
+        "nonvacuity": "At each positive even order at least one loop set exists, and the exact pattern admits real matrices (e.g. indicator entries). The nSSP condition imposes genuine uniqueness of the zero test matrix.",
+        "preparer": "site-publication-3e1c2e9c4f22e72b697f499cdf9886c1e351878f",
+        "reviewer": "site-review-Riz5ZTxQtpPlOraopMdeOWKzfg4aSCagfbpABhZXBk8",
+        "source_sha256": "8975c6bf067d3182fa0971354db5cfa8df54099615288ffcc4d22f64983e4c7f",
+        "target_digest": "9ee36151fe549bfccf731274f8602d79aaeee4189ffef074f3649adf33ab3d85"
+      },
       "source": {
         "authors": [
           "Sara Koljančić",
@@ -35,7 +59,7 @@
         "revision": "3e1c2e9c4f22e72b697f499cdf9886c1e351878f",
         "sha256": "8975c6bf067d3182fa0971354db5cfa8df54099615288ffcc4d22f64983e4c7f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ee36151fe549bfccf731274f8602d79aaeee4189ffef074f3649adf33ab3d85"
     }
   }

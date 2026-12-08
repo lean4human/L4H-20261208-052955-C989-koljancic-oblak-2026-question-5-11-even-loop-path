@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Number the vertices $1,\\ldots,n$. Join each pair of consecutive vertices by an arc in each direction and put a loop at every vertex of $L$. A real matrix $A=(a_{ij})$ realizes this graph exactly when\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{or}\\ (i=j\\ \\text{and}\\ i\\in L).\n$$",
+      "id": "exact_pattern",
+      "lean_fragment": "i.val + 1 = j.val ∨ j.val + 1 = i.val ∨ (i = j ∧ i ∈ L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive even $n$ and every nonempty $L\\subseteq\\{1,\\ldots,n\\}$, does there exist such a matrix $A$ with the non-symmetric strong spectral property?",
+      "id": "all_even_nonempty_exists",
+      "lean_fragment": "∀ n : ℕ, 0 < n → Even n → ∀ L : Finset (Fin n), L.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This means that for every real $n\\times n$ matrix $X=(x_{ij})$, the conditions\n$$\na_{ij}x_{ij}=0\\ \\text{for all }i,j,\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0\n$$\nimply $X=0$.",
+      "id": "nssp_test",
+      "lean_fragment": "∀ X : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j * X i j = 0) →\n    A * X.transpose - X.transpose * A = 0 →\n    X = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3e1c2e9c4f22e72b697f499cdf9886c1e351878f",
+  "reading": {
+    "en": {
+      "contribution": "The proposition encodes every such loop set and demands an exact real witness whose unrestricted transpose-commutator obstruction vanishes only for the zero matrix.",
+      "credit": "Sara Koljančić and Polona Oblak posed Question 5.11 in arXiv:2604.21552v1, p.22 (2026), also ELA 42, p.776. Prior partial results are theirs. The full affirmative formal result is TrureTuring PR #25294, theorem KoljancicOblakEvenPathNSSP.result at 6a75e45ffa17e072af804ba14016546336421869.",
+      "motivation": "Question 5.11 asks for the existence part of the double-path nSSP classification in all positive even orders with at least one loop. Example 5.9 motivates the distinction between existence of a witness and the property of every realization.",
+      "statement": "Number the vertices $1,\\ldots,n$. Join each pair of consecutive vertices by an arc in each direction and put a loop at every vertex of $L$. A real matrix $A=(a_{ij})$ realizes this graph exactly when\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{or}\\ (i=j\\ \\text{and}\\ i\\in L).\n$$\n\nFor every positive even $n$ and every nonempty $L\\subseteq\\{1,\\ldots,n\\}$, does there exist such a matrix $A$ with the non-symmetric strong spectral property? This means that for every real $n\\times n$ matrix $X=(x_{ij})$, the conditions\n$$\na_{ij}x_{ij}=0\\ \\text{for all }i,j,\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0\n$$\nimply $X=0$.",
+      "title": "Koljančić–Oblak Question 5.11 on the Non-Symmetric Strong Spectral Property of Even Double Paths with Loops"
+    },
+    "zh": {
+      "contribution": "命题遍历每种非空环集，要求实矩阵精确实现该零非零模式，且满足逐元素乘积与转置交换子均为零的任意检验矩阵必为零。",
+      "credit": "原题由 Sara Koljančić 和 Polona Oblak 于 2026 年提出，arXiv:2604.21552v1 第22页，期刊版第776页。原作者给出部分结果，完整肯定形式化解答见 TrureTuring PR #25294 及固定提交 6a75e45ffa17e072af804ba14016546336421869 的 KoljancicOblakEvenPathNSSP.result。",
+      "motivation": "问题 5.11 询问所有正偶阶且至少含一个自环的双路径是否允许非对称强谱性质。例 5.9 显示存在性与全体实现的性质有区别。",
+      "statement": "将顶点依次编号为 $1,\\ldots,n$。在每对相邻顶点之间放两条弧，每个方向各一条，并在 $L$ 中的每个顶点放一个自环。实矩阵 $A=(a_{ij})$ 恰好实现这个有向图的条件是\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{或}\\ (i=j\\ \\text{且}\\ i\\in L).\n$$\n\n对每个正偶整数 $n$ 和每个非空集合 $L\\subseteq\\{1,\\ldots,n\\}$，是否都存在一个具有非对称强谱性质的这种矩阵 $A$？具体来说，对任意实 $n\\times n$ 矩阵 $X=(x_{ij})$，若\n$$\na_{ij}x_{ij}=0\\ \\text{对所有 }i,j\\text{ 成立},\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0,\n$$\n则必有 $X=0$。",
+      "title": "Koljančić–Oblak 关于带自环偶阶双路径非对称强谱性质的问题 5.11"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-052955-C989-koljancic-oblak-2026-question-5-11-even-loop-path",
+  "review_scope": {
+    "boundary_cases": "Order 2, every singleton loop including endpoint loops, and all nonempty multi-loop sets are covered. Empty loop sets and odd orders lie outside the question.",
+    "correspondence": {
+      "conclusion": "There exists a real matrix of exactly the indicated pattern with nSSP, i.e. all real X with the two zero equations are zero.",
+      "correspondence": "Map vertex k to Fin n value k−1. The two successor equalities and the diagonal membership disjunct encode both arcs and all loops. Pointwise multiplication equals the Hadamard equation, and the matrix difference is the transpose commutator. The existential and universal quantifiers agree with Definitions 1.3 and 1.1.",
+      "definitions": "Definitions 1.1, 1.3, 1.5 and the exact-support digraph convention immediately preceding Definition 1.3.",
+      "hypotheses": "n positive and even, L nonempty subset of [n].",
+      "reviewer": "site-review-Riz5ZTxQtpPlOraopMdeOWKzfg4aSCagfbpABhZXBk8",
+      "scope": "Full Question 5.11. Problem 1.6 asks the broader classification of all loop assignments at all positive orders, distinguishing requires, allows but does not require, and does not allow. Problems 1.8 and 2.9 ask minimum arc counts over other graph families.",
+      "source_statement": "Question 5.11, arXiv:2604.21552v1 §5, p.22, journal ELA 42 p.776: Is it true that if n is even and the loop assignment is nonempty, then the double path allows the nSSP?"
+    },
+    "dependencies": "Frozen target uses Mathlib.Data.Matrix.Basic and Mathlib.Basic.Real.Basic. The source definitions give the entire proposition.",
+    "domains": "Natural order, finite vertex set, finite set of loops, square matrices over the reals.",
+    "nonvacuity": "At each positive even order at least one loop set exists, and the exact pattern admits real matrices (e.g. indicator entries). The nSSP condition imposes genuine uniqueness of the zero test matrix.",
+    "preparer": "site-publication-3e1c2e9c4f22e72b697f499cdf9886c1e351878f",
+    "reviewer": "site-review-Riz5ZTxQtpPlOraopMdeOWKzfg4aSCagfbpABhZXBk8",
+    "source_sha256": "8975c6bf067d3182fa0971354db5cfa8df54099615288ffcc4d22f64983e4c7f",
+    "target_digest": "9ee36151fe549bfccf731274f8602d79aaeee4189ffef074f3649adf33ab3d85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sara Koljančić",
+      "Polona Oblak"
+    ],
+    "locator": "§5, Question 5.11, printed p. 22 (PDF page 22), with Definitions 1.1, 1.3 and 1.5 on pp. 1–2",
+    "path": "README.md",
+    "prior_credit": "Koljančić and Oblak pose the full question in arXiv v1. Their Theorem 5.5 covers initial-segment loop sets. Theorem 5.7(B) covers the loop at vertex 2 for even order. Example 5.9 supplies an order-six witness with a loop at vertex 3, and Example 5.12 completes the classification through order five. The full affirmative Lean result is due to the TrureTuring team, recorded in PR #25294 (macstudio-3[bot]) and in the pinned declaration cited below.",
+    "revision": "3e1c2e9c4f22e72b697f499cdf9886c1e351878f",
+    "sha256": "8975c6bf067d3182fa0971354db5cfa8df54099615288ffcc4d22f64983e4c7f"
+  },
+  "source_digest": "8975c6bf067d3182fa0971354db5cfa8df54099615288ffcc4d22f64983e4c7f",
+  "sources": {
+    "README.md": {
+      "sha256": "8975c6bf067d3182fa0971354db5cfa8df54099615288ffcc4d22f64983e4c7f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Matrix.Basic\nimport Mathlib.Basic.Real.Basic\n\n/-- Consecutive vertices are joined in both directions, and `L` selects the loops. -/\ndef evenDoublePathArc {n : ℕ} (L : Finset (Fin n)) (i j : Fin n) : Prop :=\n  i.val + 1 = j.val ∨ j.val + 1 = i.val ∨ (i = j ∧ i ∈ L)\n\n/-- Entrywise annihilation and the transpose commutator force the test matrix to vanish. -/\ndef hasNonSymmetricStrongSpectralProperty {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ X : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j * X i j = 0) →\n    A * X.transpose - X.transpose * A = 0 →\n    X = 0\n\n/-- Koljančić–Oblak, Question 5.11. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → Even n → ∀ L : Finset (Fin n), L.Nonempty →\n    ∃ A : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, A i j ≠ 0 ↔ evenDoublePathArc L i j) ∧\n      hasNonSymmetricStrongSpectralProperty A\n",
+    "state": "preparing",
+    "target_digest": "9ee36151fe549bfccf731274f8602d79aaeee4189ffef074f3649adf33ab3d85"
+  },
+  "target_id": "proposition"
+}

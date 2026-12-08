@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Diagonal pairs are arcs precisely for vertices of L; consecutive pairs occur both ways and all other pairs are absent. Endpoints do not wrap around.",
+      "clause": "exact_pattern",
+      "conclusion": "The support predicate agrees exactly with the arc set, and both directions of the support iff are preserved in the target.",
+      "definitions": "The vertex numbered k in [n] is represented by the element of Fin n with value k−1. Definition 1.5 gives the two orientations of consecutive edges and exactly the prescribed loops.",
+      "dependencies": "Definition 1.5, real matrix graph convention preceding Definition 1.3, evenDoublePathArc and the support iff in wishpool_target_prop.",
+      "hypotheses": "L is a finite set of vertices of the same path.",
+      "nonvacuity": "Every graph of this pattern has real realizations, for example by putting 1 at each permitted entry and 0 elsewhere.",
+      "quantifiers": "For every ordered vertex pair i,j, including diagonal pairs.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Definition 1.5, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Includes n=2, singleton loops anywhere including endpoints, all vertices looped, and all intermediate nonempty loop assignments.",
+      "clause": "all_even_nonempty_exists",
+      "conclusion": "An existential nSSP witness for each allowed pair n,L, exactly the affirmative assertion of Question 5.11.",
+      "definitions": "Definition 1.3 says a graph allows nSSP if at least one member of M(G) has nSSP. Finiteness of the vertex set means Finset covers every L.",
+      "dependencies": "Question 5.11, p.22 and Definitions 1.3 and 1.5. The existential A and exact support conjunction occur immediately after the target quantifiers.",
+      "hypotheses": "Positive order, even parity, nonempty loop assignment. No additional sign, spectrum, symmetry or weight constraints.",
+      "nonvacuity": "For example n=2 with L={first vertex} is a legal input. Every positive even n admits nonempty loop sets.",
+      "quantifiers": "For every positive even natural order and every nonempty subset of its vertices, there exists a real square matrix A of that exact support with nSSP.",
+      "scope_and_credit": "The full question is posed by Sara Koljančić and Polona Oblak in arXiv v1 (23 April 2026), retained in ELA 42 p.776. Theorem 5.5, 5.7(B), Examples 5.9 and 5.12 supply partial answers. TrureTuring PR #25294 provides a later full formal result at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix always satisfies both premises. Every real matrix including nonsymmetric matrices is included; no extra diagonal or trace condition.",
+      "clause": "nssp_test",
+      "conclusion": "Every X satisfying both conditions is the zero matrix, equivalently X=0 is the only such matrix.",
+      "definitions": "Definition 1.1 uses Hadamard product A ∘ X and commutator [A,Xᵀ]; pointwise scalar products and the matrix difference encode both equations exactly.",
+      "dependencies": "Definition 1.1, p.1; hasNonSymmetricStrongSpectralProperty in frozen Target.lean.",
+      "hypotheses": "All entrywise products are zero and the transpose commutator is zero.",
+      "nonvacuity": "The premises hold for X=0; the conclusion gives uniqueness. The ambient real matrix space has positive dimension for legal n.",
+      "quantifiers": "For every real test matrix X of the same order.",
+      "scope_and_credit": "Definition 1.1 credits reference [14] for nSSP. The present graph existence question is by Koljančić and Oblak.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b807534f98bf1e0f716dfb940295e8a7de7e8717a2fac9acc50ed1a87aab6121",
+  "repository": "lean4human/L4H-20261208-052955-C989-koljancic-oblak-2026-question-5-11-even-loop-path",
+  "reviewer_operation": "site-review-Riz5ZTxQtpPlOraopMdeOWKzfg4aSCagfbpABhZXBk8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.11 in both the fixed arXiv v1 and journal version depends exactly on Definitions 1.1, 1.3, 1.5 and the graph-of-matrix convention. All positive even orders and nonempty loop assignments are included. Every permitted arc is a nonzero entry and every absent arc a zero entry. The existential matrix and arbitrary real test matrix encode allows and nSSP respectively, including the transpose in the commutator. The bilingual manuscript and the Lean target contain all these conditions. The broader classification and adjacent minimum-arc questions have different scopes. The cited partial source results do not give the entire answer in that version. The pinned TrureTuring result is attributed separately.",
+  "source_digest": "8975c6bf067d3182fa0971354db5cfa8df54099615288ffcc4d22f64983e4c7f",
+  "target_id": "proposition"
+}
